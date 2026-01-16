@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✅ TAB ICON / FAVICON -->
+  <link rel="icon" type="image/jpeg" href="./logo.jpeg">
+  <link rel="apple-touch-icon" href="./logo.jpeg">
+
+  <title>YourBizPartner — Start Selling Confidently</title>
+
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    body { box-sizing: border-box; }
+
+    :root {
+      --navy: #0B1F3B;
+      --teal: #00B3A4;
+      --bg: #F7F9FC;
+      --text: #111827;
+      --muted: #6B7280;
+      --card: #FFFFFF;
+      --border: #EEF2F7;
+    }
+
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+
+    .gradient-blob {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .blob-1 {
+      background: linear-gradient(135deg, #00B3A4 0%, #0B1F3B 100%);
+      top: -200px;
+      right: -150px;
+    }
+
+    .blob-2 {
+      background: linear-gradient(135deg, #0B1F3B 0%, #00B3A4 100%);
+      bottom: -300px;
+      left: -200px;
+      opacity: 0.2;
+    }
+
+    .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 25px 50px rgba(11, 31, 59, 0.15);
+    }
+
+    .btn-glow {
+      box-shadow: 0 10px 40px rgba(0, 179, 164, 0.4);
+      transition: all 0.3s ease;
+    }
+    .btn-glow:hover {
+      box-shadow: 0 15px 50px rgba(0, 179, 164, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .nav-link { position: relative; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--teal);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .service-icon { background: linear-gradient(135deg, #00B3A4 0%, #008F82 100%); }
+    .stat-card { background: linear-gradient(135deg, #0B1F3B 0%, #163155 100%); }
+
+    .wa-float { animation: pulse-glow 2s infinite; }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 10px 40px rgba(0, 179, 164, 0.4); }
+      50% { box-shadow: 0 10px 60px rgba(0, 179, 164, 0.6); }
+    }
+
+    .fade-in { animation: fadeIn 0.8s ease forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .testimonial-card { background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 100%); }
+
+    /* ✅ Placeholder card background for gallery */
+    .placeholder-thumb {
+      background: linear-gradient(135deg, rgba(0,179,164,0.12) 0%, rgba(11,31,59,0.08) 100%);
+      border: 1px dashed rgba(11,31,59,0.18);
+    }
+
+    /* ✅ Image fallback styles */
+    .img-fallback {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      width: 100%;
+    }
+
+    .img-fallback-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(238,242,247,1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+
+  <!-- ✅ Professional look + transitions -->
+  <style>
+    html { scroll-behavior: smooth; }
+
+    body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * {
+      transition: background-color .25s ease, border-color .25s ease, color .25s ease, transform .25s ease, box-shadow .25s ease;
+    }
+
+    header { box-shadow: 0 8px 25px rgba(11, 31, 59, 0.06); }
+
+    #logo-container, #footer-logo-container {
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    button:active { transform: translateY(1px) scale(0.99); }
+
+    input:focus, textarea:focus {
+      box-shadow: 0 0 0 4px rgba(0, 179, 164, 0.18);
+    }
+
+    input, textarea {
+      background: #ffffff;
+      border: 1px solid rgba(229,231,235,0.9);
+    }
+
+    input:hover, textarea:hover {
+      border-color: rgba(0, 179, 164, 0.35);
+    }
+
+    #cta-button { position: relative; overflow: hidden; }
+    #cta-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.18), rgba(255,255,255,0));
+      transform: translateX(-100%);
+      transition: transform .6s ease;
+    }
+    #cta-button:hover::before { transform: translateX(0%); }
+
+    .card-hover, .testimonial-card {
+      border: 1px solid rgba(238, 242, 247, 1);
+      box-shadow: 0 6px 20px rgba(11, 31, 59, 0.04);
+    }
+
+    .card-hover:hover, .testimonial-card:hover {
+      box-shadow: 0 25px 60px rgba(11, 31, 59, 0.12);
+    }
+
+    h1, h2 { letter-spacing: -0.02em; }
+
+    .page.active { animation: pageEnter .45s ease both; }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stat-card { border: 1px solid rgba(255,255,255,0.08); }
+
+    .wa-float {
+      border: 1px solid rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    #mobileMenu {
+      animation: mobileDrop .35s ease both;
+      transform-origin: top;
+    }
+
+    @keyframes mobileDrop {
+      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+
+<body class="h-full bg-[#F7F9FC] text-[#111827] overflow-x-hidden">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#F7F9FC]/90 backdrop-blur-xl border-b border-[#EEF2F7]">
+    <div class="max-w-6xl mx-auto px-5">
+      <nav class="flex items-center justify-between py-4">
+
+        <!-- Brand -->
+        <a href="#" class="flex items-center gap-3" onclick="showPage('home'); return false;">
+          <div id="logo-container" class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0B1F3B] to-[#163155] flex items-center justify-center shadow-lg overflow-hidden">
+            <svg id="default-logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#00B3A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <img id="custom-logo" class="w-full h-full object-cover hidden" alt="Logo" loading="lazy"
+                 onerror="this.style.display='none'; document.getElementById('default-logo-icon').style.display='block';">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-bold text-[#0B1F3B] text-lg tracking-tight">YourBizPartner</span>
+            <span class="text-[10px] text-[#6B7280] font-medium">Your Business, Our Support</span>
+          </div>
+        </a>
+
+        <!-- Nav Links -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#" class="nav-link text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B] transition-colors" onclick="showPage('home'); return false;">Home</a>
+          <a href="#" class="nav-link text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B] transition-colors" onclick="showPage('services'); return false;">Services</a>
+          <a href="#" class="nav-link text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B] transition-colors" onclick="showPage('how'); return false;">How It Works</a>
+          <a href="#" class="nav-link text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B] transition-colors" onclick="showPage('about'); return false;">About</a>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <button class="hidden sm:flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0B1F3B] text-white text-sm font-semibold shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5" onclick="openWhatsApp()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+            </svg>
+            Get Quote
+          </button>
+
+          <!-- Mobile Menu -->
+          <button class="md:hidden p-2 rounded-lg hover:bg-[#EEF2F7] transition-colors" onclick="toggleMobileMenu()">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="2">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+
+      </nav>
+    </div>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-[#EEF2F7] shadow-lg">
+      <div class="px-5 py-4 flex flex-col gap-4">
+        <a href="#" class="text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B]" onclick="showPage('home'); toggleMobileMenu(); return false;">Home</a>
+        <a href="#" class="text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B]" onclick="showPage('services'); toggleMobileMenu(); return false;">Services</a>
+        <a href="#" class="text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B]" onclick="showPage('how'); toggleMobileMenu(); return false;">How It Works</a>
+        <a href="#" class="text-sm font-medium text-[#6B7280] hover:text-[#0B1F3B]" onclick="showPage('about'); toggleMobileMenu(); return false;">About</a>
+        <button class="flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#00B3A4] text-white text-sm font-semibold" onclick="openWhatsApp()">
+          Contact Us 
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero Section -->
+    <section class="relative py-20 md:py-28 overflow-hidden">
+      <div class="gradient-blob blob-1"></div>
+      <div class="gradient-blob blob-2"></div>
+
+      <div class="max-w-6xl mx-auto px-5 relative z-10">
+        <div class="max-w-3xl mx-auto text-center">
+
+          <!-- Badge -->
+          <div class="fade-in inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#EEF2F7] shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-[#00B3A4] animate-pulse"></span>
+            <span class="text-xs font-semibold text-[#6B7280]">Trusted by 500+ Filipino Entrepreneurs</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 id="hero-title" class="fade-in stagger-1 text-4xl md:text-5xl lg:text-6xl font-extrabold text-[#0B1F3B] leading-tight mb-6">
+            Start Selling <span class="text-[#00B3A4]">Confidently</span> — We Handle the Process
+          </h1>
+
+          <!-- Subheadline -->
+          <p id="hero-subtitle" class="fade-in stagger-2 text-lg md:text-xl text-[#6B7280] mb-10 max-w-2xl mx-auto">
+            Verified sourcing + shipping support for new entrepreneurs in the Philippines. No product markups. Transparent breakdown. End-to-end coordination.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="fade-in stagger-3 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button id="cta-button" class="btn-glow flex items-center gap-3 px-8 py-4 rounded-full bg-[#00B3A4] text-white font-bold text-base" onclick="openWhatsApp()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+              </svg>
+              Start Your Order
+            </button>
+
+            <button class="flex items-center gap-2 px-6 py-4 rounded-full border-2 border-[#0B1F3B]/20 text-[#0B1F3B] font-semibold text-base hover:border-[#0B1F3B]/40 transition-colors" onclick="showPage('how')">
+              See How It Works
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="fade-in stagger-4 mt-20 grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="stat-card rounded-2xl p-6 text-center text-white">
+            <div class="text-3xl md:text-4xl font-extrabold mb-1">500+</div>
+            <div class="text-sm text-white/70">Happy Clients</div>
+          </div>
+          <div class="stat-card rounded-2xl p-6 text-center text-white">
+            <div class="text-3xl md:text-4xl font-extrabold mb-1">10K+</div>
+            <div class="text-sm text-white/70">Products Sourced</div>
+          </div>
+          <div class="stat-card rounded-2xl p-6 text-center text-white">
+            <div class="text-3xl md:text-4xl font-extrabold mb-1">98%</div>
+            <div class="text-sm text-white/70">Success Rate</div>
+          </div>
+          <div class="stat-card rounded-2xl p-6 text-center text-white">
+            <div class="text-3xl md:text-4xl font-extrabold mb-1">5⭐</div>
+            <div class="text-sm text-white/70">Average Rating</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center mb-10">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B3A4]/10 mb-4">
+            <span class="text-xs font-bold text-[#00B3A4]">PARTNER-FIRST PRICING</span>
+          </div>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B] mb-4">No Product Markup — More Profit for You</h2>
+          <p class="text-[#6B7280] max-w-2xl mx-auto">You pay real product cost + shipping. We charge a service fee only for full coordination.</p>
+        </div>
+
+        <div class="bg-gradient-to-br from-[#0B1F3B] to-[#163155] rounded-3xl p-8 md:p-10 text-white shadow-2xl">
+          <div class="flex flex-col sm:flex-row justify-between gap-6 items-start sm:items-end mb-8">
+            <div>
+              <div class="font-extrabold text-sm mb-2 text-[#00B3A4]">YOURBIZPARTNER FULL SERVICE</div>
+              <div class="text-5xl md:text-6xl font-black mb-2">30%</div>
+              <div class="text-white/80 text-sm">Processing / Service Fee (total order)</div>
+            </div>
+            <div class="px-4 py-2 rounded-2xl border-2 border-white/20 bg-white/10 font-extrabold text-xs backdrop-blur">
+              NO MARKUP GUARANTEE
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-3 mb-6 text-sm">
+            <div class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00B3A4"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Supplier verification</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00B3A4"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Product detail confirmation</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00B3A4"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Price negotiation</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00B3A4"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Order processing</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00B3A4"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Shipping management to PH</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00B3A4"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <span>Tracking & delivery support</span>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur rounded-2xl p-6 border border-white/20">
+            <div class="font-extrabold text-sm mb-4 flex items-center gap-2">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B3A4" stroke-width="2.5">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M9 21V9" />
+              </svg>
+              SAMPLE CALCULATION (₱10,000 ORDER)
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between items-center"><span class="text-white/80">Product Cost</span><span class="font-bold">₱10,000</span></div>
+              <div class="flex justify-between items-center"><span class="text-white/80">Service Fee (30%)</span><span class="font-bold">₱3,000</span></div>
+              <div class="border-t border-white/20 my-3"></div>
+              <div class="flex justify-between items-center text-base"><span class="font-extrabold">Total Before Shipping</span><span class="font-extrabold text-xl">₱13,000</span></div>
+              <div class="text-xs text-white/70 mt-3 italic">* Shipping cost varies by weight, volume, and destination. Sea freight or air cargo options available.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-8">
+          <button class="inline-flex items-center gap-2 text-[#00B3A4] font-bold hover:gap-3 transition-all text-sm" onclick="openWhatsApp()">
+            Get Your Custom Quote
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="py-20 bg-[#F7F9FC]">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B3A4]/10 mb-4">
+            <span class="text-xs font-bold text-[#00B3A4]">OUR SERVICES</span>
+          </div>
+          <h2 id="services-title" class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B] mb-4">Everything You Need to Import</h2>
+          <p class="text-[#6B7280] max-w-2xl mx-auto">From finding the perfect supplier to delivering at your door — we've got you covered.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 shadow-lg">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0B1F3B] mb-3">Product Sourcing</h3>
+            <p class="text-[#6B7280] text-sm leading-relaxed">We find reliable suppliers from Alibaba, 1688, and Taobao with the best prices and quality for your needs.</p>
+          </div>
+
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 shadow-lg">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M9 12l2 2 4-4" />
+                <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.12 0 4.07.74 5.6 1.97" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0B1F3B] mb-3">Quality Check</h3>
+            <p class="text-[#6B7280] text-sm leading-relaxed">Every product is inspected and verified before shipping. We send photos and videos for your approval.</p>
+          </div>
+
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="service-icon w-14 h-14 rounded-xl flex items-center justify-center mb-5 shadow-lg">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13" rx="2" />
+                <path d="M16 8h4l3 3v5a2 2 0 01-2 2h-5" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold text-[#0B1F3B] mb-3">Door-to-Door Delivery</h3>
+            <p class="text-[#6B7280] text-sm leading-relaxed">Sea freight or air cargo — we handle customs and deliver straight to your location anywhere in the Philippines.</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <button class="inline-flex items-center gap-2 text-[#00B3A4] font-semibold hover:gap-3 transition-all" onclick="showPage('services')">
+            View All Services
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ SAMPLE SOURCING GALLERY -->
+    <section class="py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-5">
+
+        <div class="text-center mb-12">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B3A4]/10 mb-4">
+            <span class="text-xs font-bold text-[#00B3A4]">PROOF OF SOURCING</span>
+          </div>
+
+          <h2 class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B] mb-4">
+            Sample Products We’ve Sourced for Clients
+          </h2>
+
+          <p class="text-[#6B7280] max-w-2xl mx-auto">
+            These are sample items we can help you source from verified suppliers. We confirm product details, pricing, and shipping options before you pay.
+          </p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+          <!-- Card 1 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl border border-[#EEF2F7] overflow-hidden">
+            <div class="relative h-52 w-full overflow-hidden">
+              <div class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-[#0B1F3B] border border-[#EEF2F7]">
+                Sourced by YourBizPartner ✅
+              </div>
+
+              <div class="img-fallback placeholder-thumb absolute inset-0 hidden">
+                <div class="img-fallback-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <path d="M7 15l2-2 3 3 3-4 2 3"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <img
+                src="images/pic1.png"
+                alt="High Speed Automatic Horizontal Small Continuous Sealing Machine for Plastic Bag"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').classList.remove('hidden');"
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="font-bold text-[#0B1F3B]">High Speed Automatic Horizontal Small Continuous Sealing Machine for Plastic Bag</div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl border border-[#EEF2F7] overflow-hidden">
+            <div class="relative h-52 w-full overflow-hidden">
+              <div class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-[#0B1F3B] border border-[#EEF2F7]">
+                Sourced by YourBizPartner ✅
+              </div>
+
+              <div class="img-fallback placeholder-thumb absolute inset-0 hidden">
+                <div class="img-fallback-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <path d="M7 15l2-2 3 3 3-4 2 3"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <img
+                src="images/pic%20(2).png"
+                alt="3D Portable Automatic Manicure DIY Nail Print Art Designs Machine Polish WiFi Digital Auto Nail Printer"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').classList.remove('hidden');"
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="font-bold text-[#0B1F3B]">3D Portable Automatic Manicure DIY Nail Print Art Designs Machine Polish WiFi Digital Auto Nail Printer</div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl border border-[#EEF2F7] overflow-hidden">
+            <div class="relative h-52 w-full overflow-hidden">
+              <div class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-[#0B1F3B] border border-[#EEF2F7]">
+                Sourced by YourBizPartner ✅
+              </div>
+
+              <div class="img-fallback placeholder-thumb absolute inset-0 hidden">
+                <div class="img-fallback-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <path d="M7 15l2-2 3 3 3-4 2 3"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <img
+                src="images/pic%20(3).png"
+                alt="High Precision CNC Hydraulic Press Brake Machine for Metal Fabrication and Bending"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').classList.remove('hidden');"
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="font-bold text-[#0B1F3B]">High Precision CNC Hydraulic Press Brake Machine for Metal Fabrication and Bending</div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl border border-[#EEF2F7] overflow-hidden">
+            <div class="relative h-52 w-full overflow-hidden">
+              <div class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-[#0B1F3B] border border-[#EEF2F7]">
+                Sourced by YourBizPartner ✅
+              </div>
+
+              <div class="img-fallback placeholder-thumb absolute inset-0 hidden">
+                <div class="img-fallback-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <path d="M7 15l2-2 3 3 3-4 2 3"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <img
+                src="images/pic%20(4).png"
+                alt="Plastic Preserve Sealing Machine With Prefabricated Dishes"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').classList.remove('hidden');"
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="font-bold text-[#0B1F3B]">Plastic Preserve Sealing Machine With Prefabricated Dishes</div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl border border-[#EEF2F7] overflow-hidden">
+            <div class="relative h-52 w-full overflow-hidden">
+              <div class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-[#0B1F3B] border border-[#EEF2F7]">
+                Sourced by YourBizPartner ✅
+              </div>
+
+              <div class="img-fallback placeholder-thumb absolute inset-0 hidden">
+                <div class="img-fallback-icon">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B1F3B" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <path d="M7 15l2-2 3 3 3-4 2 3"></path>
+                  </svg>
+                </div>
+              </div>
+
+              <img
+                src="images/pic%20(5).png"
+                alt="Plastic Crushing Machines"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                decoding="async"
+                onerror="this.style.display='none'; this.parentElement.querySelector('.img-fallback').classList.remove('hidden');"
+              >
+            </div>
+
+            <div class="p-5">
+              <div class="font-bold text-[#0B1F3B]">Plastic Crushing Machines</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="text-center mt-10">
+          <button class="inline-flex items-center gap-2 text-[#00B3A4] font-bold hover:gap-3 transition-all text-sm" onclick="openWhatsApp()">
+            Want us to source your product? Get a quote now
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Quote Request Form Section -->
+    <section class="py-20 bg-[#F7F9FC]" id="quote">
+      <div class="max-w-4xl mx-auto px-5">
+        <div class="text-center mb-10">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-[#0B1F3B] mb-3">Request a Custom Quote</h2>
+          <p class="text-[#6B7280]">Send your details — we'll reply with a cost breakdown + timeline.</p>
+        </div>
+
+        <!-- ✅ Success Message -->
+        <div id="formSuccess" class="hidden mb-6">
+          <div class="bg-white border border-[#EEF2F7] rounded-2xl p-5 shadow-lg flex gap-4 items-start">
+            <div class="w-11 h-11 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#00B3A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5"></path>
+              </svg>
+            </div>
+            <div class="text-left">
+              <div class="font-extrabold text-[#0B1F3B]">Request received successfully!</div>
+              <div class="text-sm text-[#6B7280] mt-1">
+                We’ll review your details and send your quote breakdown shortly.
+                <span class="block mt-1">Your form will clear automatically in 3 seconds.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ✅ Error Message -->
+        <div id="formError" class="hidden mb-6">
+          <div class="bg-white border border-red-200 rounded-2xl p-5 shadow-lg">
+            <div class="font-extrabold text-red-600">Submission failed</div>
+            <div class="text-sm text-[#6B7280] mt-1">
+              Please try again or message us on WhatsApp instead.
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#EEF2F7] rounded-2xl p-6 md:p-8 shadow-lg">
+
+          <form id="quoteForm"
+                action="https://formsubmit.co/info@yourbizpartner.online"
+                method="POST"
+                enctype="multipart/form-data"
+                target="hidden_iframe">
+
+            <input type="hidden" name="_subject" value="NEW QUOTE REQUEST - YourBizPartner">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="basic">
+            <input type="hidden" name="_blacklist" value="viagra,casino,loan">
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="space-y-4">
+              <div>
+                <label for="fullname" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Full Name</label>
+                <input id="fullname" required name="Full Name" placeholder="Enter your full name"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all">
+              </div>
+
+              <div>
+                <label for="email" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Email Address</label>
+                <input id="email" required type="email" name="Email" placeholder="your.email@example.com"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all">
+              </div>
+
+              <div>
+                <label for="whatsapp" class="block text-sm font-semibold text-[#0B1F3B] mb-2">WhatsApp Number</label>
+                <input id="whatsapp" required name="WhatsApp Number" placeholder="+63 9XX XXX XXXX"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all">
+              </div>
+
+              <div>
+                <label for="location" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Delivery Location</label>
+                <input id="location" required name="Delivery Location" placeholder="City/Province"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all">
+              </div>
+
+              <div>
+                <label for="productlink" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Product Link</label>
+                <input id="productlink" required name="Product Link" placeholder="Paste Alibaba, Taobao, or 1688 link"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all">
+              </div>
+
+              <div>
+                <label for="quantity" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Quantity</label>
+                <input id="quantity" required name="Quantity" placeholder="e.g. 20 pcs, 100 units"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all">
+              </div>
+
+              <div>
+                <label for="notes" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Notes (Optional)</label>
+                <textarea id="notes" name="Notes" rows="4" placeholder="Specify color, size, variants, budget, or any special requirements..."
+                          class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B3A4] focus:border-transparent transition-all resize-vertical"></textarea>
+              </div>
+
+              <div>
+                <label for="photo" class="block text-sm font-semibold text-[#0B1F3B] mb-2">Attach Product Photo (Optional)</label>
+
+                <input id="photo" type="file" name="attachment" accept="image/*"
+                       class="w-full px-4 py-3 border border-[#E5E7EB] rounded-xl file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#00B3A4]/10 file:text-[#00B3A4] hover:file:bg-[#00B3A4]/20 cursor-pointer transition-all">
+
+                <p class="text-xs text-[#6B7280] mt-2">If upload fails, send photo via WhatsApp instead.</p>
+              </div>
+
+              <button id="submitBtn" type="submit"
+                      class="w-full mt-6 py-4 px-6 rounded-full bg-[#0B1F3B] text-white font-bold text-base shadow-lg hover:shadow-xl transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                <span id="submitBtnText">Submit Quote Request</span>
+
+                <svg id="submitSpinner" class="hidden animate-spin" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="10" stroke="white" stroke-opacity="0.35" stroke-width="4"></circle>
+                  <path d="M22 12a10 10 0 0 1-10 10" stroke="white" stroke-width="4" stroke-linecap="round"></path>
+                </svg>
+              </button>
+
+              <button type="button" onclick="window.open('https://wa.me/639763305094','_blank')"
+                      class="w-full py-4 px-6 rounded-full border-2 border-[#0B1F3B] bg-white text-[#0B1F3B] font-bold text-base hover:bg-[#0B1F3B]/5 transition-all">
+                Message on WhatsApp Instead
+              </button>
+            </div>
+          </form>
+
+          <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+        </div>
+
+        <p class="text-center mt-6 text-[#6B7280] text-sm">24/7 Available • info@yourbizpartner.online • +63 976 330 5094</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- SERVICES PAGE -->
+  <div id="page-services" class="page">
+    <section class="py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-5">
+        <div class="text-center mb-14">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B3A4]/10 mb-4">
+            <span class="text-xs font-bold text-[#00B3A4]">✅ SERVICES</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-[#0B1F3B] mb-4">What We Offer</h1>
+          <p class="text-[#6B7280] max-w-2xl mx-auto">Everything you need—from sourcing to delivery—handled with transparency, inspection, and reliable logistics.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <!-- Service 1 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="flex items-start gap-4">
+              <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/>
+                  <path d="M21 21l-4.35-4.35"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1F3B] mb-2">1) Product Sourcing</h3>
+                <p class="text-[#6B7280] text-sm leading-relaxed mb-4">
+                  We search Alibaba, 1688, Taobao, and our network of verified suppliers to find exactly what you need at competitive prices.
+                </p>
+                <div class="bg-white rounded-xl border border-[#EEF2F7] p-5">
+                  <div class="text-xs font-extrabold text-[#0B1F3B] mb-3">Includes:</div>
+                  <ul class="space-y-2 text-sm text-[#6B7280]">
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Multiple supplier quotes</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Price negotiation</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Sample ordering</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="flex items-start gap-4">
+              <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M9 12l2 2 4-4"/>
+                  <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.12 0 4.07.74 5.6 1.97"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1F3B] mb-2">2) Quality Inspection</h3>
+                <p class="text-[#6B7280] text-sm leading-relaxed mb-4">
+                  Every product undergoes inspection before shipping. We document everything with photos and videos for your approval.
+                </p>
+                <div class="bg-white rounded-xl border border-[#EEF2F7] p-5">
+                  <div class="text-xs font-extrabold text-[#0B1F3B] mb-3">Includes:</div>
+                  <ul class="space-y-2 text-sm text-[#6B7280]">
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Visual inspection</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Photo/video documentation</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Defect reporting</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="flex items-start gap-4">
+              <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <rect x="1" y="3" width="15" height="13" rx="2"/>
+                  <path d="M16 8h4l3 3v5a2 2 0 01-2 2h-5"/>
+                  <circle cx="5.5" cy="18.5" r="2.5"/>
+                  <circle cx="18.5" cy="18.5" r="2.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1F3B] mb-2">3) Shipping & Logistics</h3>
+                <p class="text-[#6B7280] text-sm leading-relaxed mb-4">
+                  Sea freight or air cargo options with customs clearance. Delivery available nationwide in the Philippines.
+                </p>
+                <div class="bg-white rounded-xl border border-[#EEF2F7] p-5">
+                  <div class="text-xs font-extrabold text-[#0B1F3B] mb-3">Includes:</div>
+                  <ul class="space-y-2 text-sm text-[#6B7280]">
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Sea & air freight</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Customs clearance</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Door-to-door delivery</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="card-hover bg-[#F7F9FC] rounded-2xl p-8 border border-[#EEF2F7]">
+            <div class="flex items-start gap-4">
+              <div class="service-icon w-12 h-12 rounded-xl flex items-center justify-center shadow-lg flex-shrink-0">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                  <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z"/>
+                  <path d="M3.3 7l8.7 5 8.7-5"/>
+                  <path d="M12 22V12"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-xl font-extrabold text-[#0B1F3B] mb-2">4) Consolidation</h3>
+                <p class="text-[#6B7280] text-sm leading-relaxed mb-4">
+                  We combine orders from multiple suppliers into one shipment so you save more on shipping costs.
+                </p>
+                <div class="bg-white rounded-xl border border-[#EEF2F7] p-5">
+                  <div class="text-xs font-extrabold text-[#0B1F3B] mb-3">Includes:</div>
+                  <ul class="space-y-2 text-sm text-[#6B7280]">
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Multi-supplier orders</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Warehouse storage</li>
+                    <li class="flex gap-2"><span class="text-[#00B3A4] font-bold">•</span>Cost savings</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-10">
+          <button class="btn-glow inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#00B3A4] text-white font-extrabold shadow-lg hover:-translate-y-0.5 transition-all" onclick="openWhatsApp()">
+            Get a Quote on WhatsApp
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- HOW IT WORKS PAGE -->
+  <div id="page-how" class="page">
+    <section class="py-20 bg-[#F7F9FC]">
+      <div class="max-w-6xl mx-auto px-5">
+
+        <div class="text-center mb-14">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B3A4]/10 mb-4">
+            <span class="text-xs font-bold text-[#00B3A4]">✅ HOW IT WORKS</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-[#0B1F3B] mb-4">Your 5-Step Process</h1>
+          <p class="text-[#6B7280] max-w-2xl mx-auto">Simple, guided, and beginner-friendly. From inquiry to delivery—we handle the complicated steps for you.</p>
+        </div>
+
+        <div class="bg-white border border-[#EEF2F7] rounded-3xl p-8 md:p-10 shadow-lg">
+          <div class="grid md:grid-cols-2 gap-6">
+
+            <!-- Step 1 -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0 border border-[#EEF2F7]">
+                <span class="font-black text-[#00B3A4]">1</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-[#0B1F3B] mb-1">Step 1: Send Your Inquiry</div>
+                <div class="text-sm text-[#6B7280]">
+                  Message us on WhatsApp with the product link, photos, or description, and include quantity if available.
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0 border border-[#EEF2F7]">
+                <span class="font-black text-[#00B3A4]">2</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-[#0B1F3B] mb-1">Step 2: Receive Your Quote</div>
+                <div class="text-sm text-[#6B7280]">
+                  Within 24 hours, we’ll send supplier options, pricing, shipping estimate, and total breakdown.
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0 border border-[#EEF2F7]">
+                <span class="font-black text-[#00B3A4]">3</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-[#0B1F3B] mb-1">Step 3: Confirm & Pay</div>
+                <div class="text-sm text-[#6B7280]">
+                  Once approved, you pay via bank transfer, GCash, or other methods, then we place the order immediately.
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="flex gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0 border border-[#EEF2F7]">
+                <span class="font-black text-[#00B3A4]">4</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-[#0B1F3B] mb-1">Step 4: Quality Check</div>
+                <div class="text-sm text-[#6B7280]">
+                  Your items arrive at the warehouse, we inspect and send photos/videos for approval before shipping.
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="flex gap-4 md:col-span-2">
+              <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0 border border-[#EEF2F7]">
+                <span class="font-black text-[#00B3A4]">5</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-[#0B1F3B] mb-1">Step 5: Delivery</div>
+                <div class="text-sm text-[#6B7280]">
+                  We ship via sea or air, handle customs clearance, and deliver to your doorstep. You can track the shipment throughout.
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+            <button class="btn-glow inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-[#00B3A4] text-white font-extrabold shadow-lg hover:-translate-y-0.5 transition-all" onclick="openWhatsApp()">
+              Start Your Inquiry
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+            <button class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border-2 border-[#0B1F3B]/20 bg-white text-[#0B1F3B] font-extrabold hover:bg-[#0B1F3B]/5 transition-all" onclick="showPage('services')">
+              See Our Services
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT PAGE -->
+  <div id="page-about" class="page">
+    <section class="py-20 bg-white">
+      <div class="max-w-6xl mx-auto px-5">
+
+        <div class="text-center mb-14">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#00B3A4]/10 mb-4">
+            <span class="text-xs font-bold text-[#00B3A4]">✅ ABOUT</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold text-[#0B1F3B] mb-4">About YourBizPartner</h1>
+          <p class="text-[#6B7280] max-w-2xl mx-auto">Your trusted sourcing partner in the Philippines—built to help entrepreneurs import safely and confidently.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <!-- About Text -->
+          <div class="bg-[#F7F9FC] border border-[#EEF2F7] rounded-3xl p-8 shadow-sm">
+            <h2 class="text-2xl font-extrabold text-[#0B1F3B] mb-4">Who We Are</h2>
+            <p class="text-[#6B7280] leading-relaxed mb-5">
+              YourBizPartner was founded to help Filipino entrepreneurs and businesses access quality products from China without the risks and stress of importing alone.
+            </p>
+            <p class="text-[#6B7280] leading-relaxed mb-5">
+              With years of experience in sourcing and logistics, we’ve helped hundreds of clients—from small online sellers to established businesses—find reliable suppliers and ship safely to the Philippines.
+            </p>
+            <p class="text-[#6B7280] leading-relaxed">
+              We believe in transparency, quality, and long-term relationships. Your success is our success.
+            </p>
+
+            <div class="mt-8">
+              <button class="btn-glow inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#00B3A4] text-white font-extrabold shadow-lg hover:-translate-y-0.5 transition-all" onclick="openWhatsApp()">
+                Talk to Us on WhatsApp
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Values -->
+          <div>
+            <div class="mb-6">
+              <h2 class="text-2xl font-extrabold text-[#0B1F3B] mb-2">✅ Our Values</h2>
+              <p class="text-sm text-[#6B7280]">The principles we follow to protect your business and ensure smooth importing.</p>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Value 1 -->
+              <div class="card-hover bg-white rounded-2xl p-6 border border-[#EEF2F7]">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B3A4" stroke-width="2">
+                      <path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10z"/>
+                      <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-[#0B1F3B]">1) Trust & Transparency</div>
+                    <div class="text-sm text-[#6B7280] mt-1">Honest pricing, clear communication, and no hidden fees. We show you everything.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Value 2 -->
+              <div class="card-hover bg-white rounded-2xl p-6 border border-[#EEF2F7]">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B3A4" stroke-width="2">
+                      <path d="M9 12l2 2 4-4"/>
+                      <path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9c2.12 0 4.07.74 5.6 1.97"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-[#0B1F3B]">2) Quality First</div>
+                    <div class="text-sm text-[#6B7280] mt-1">Every product is inspected. We don’t ship until you approve.</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Value 3 -->
+              <div class="card-hover bg-white rounded-2xl p-6 border border-[#EEF2F7]">
+                <div class="flex items-start gap-4">
+                  <div class="w-12 h-12 rounded-2xl bg-[#00B3A4]/10 flex items-center justify-center flex-shrink-0">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B3A4" stroke-width="2">
+                      <path d="M21 15a4 4 0 0 1-4 4H7l-4 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+                      <path d="M8 10h8M8 14h5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="font-extrabold text-[#0B1F3B]">3) Customer Focus</div>
+                    <div class="text-sm text-[#6B7280] mt-1">24/7 WhatsApp support. We are always ready to guide and assist you.</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-[#0B1F3B] text-white py-16">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex items-center gap-3 mb-6">
+        <div id="footer-logo-container" class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center overflow-hidden">
+          <svg id="footer-default-logo-icon" width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#00B3A4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <img id="footer-custom-logo" class="w-full h-full object-cover hidden" alt="Logo" loading="lazy"
+               onerror="this.style.display='none'; document.getElementById('footer-default-logo-icon').style.display='block';">
+        </div>
+        <div>
+          <div class="font-bold">YourBizPartner</div>
+          <div class="text-xs text-white/50">Your Business, Our Support</div>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-8 text-center">
+        <p class="text-white/40 text-sm">© 2024 YourBizPartner — Your Business, Our Support. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <div class="fixed right-5 bottom-5 z-50 flex items-center gap-3">
+    <span class="hidden md:block px-4 py-2 rounded-full bg-white shadow-lg text-[#0B1F3B] text-sm font-semibold border border-[#EEF2F7]">
+      Need help? Chat with us!
+    </span>
+
+    <button class="wa-float w-14 h-14 rounded-2xl bg-[#00B3A4] flex items-center justify-center shadow-lg hover:scale-105 transition-transform" onclick="openWhatsApp()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      logo_url: "./logo.jpeg",
+      hero_title: "Start Selling <span class='text-[#00B3A4]'>Confidently</span> — We Handle the Process",
+      hero_subtitle: "Verified sourcing + shipping support for new entrepreneurs in the Philippines. No product markups. Transparent breakdown. End-to-end coordination.",
+      cta_text: "Start Your Order",
+      services_title: "Everything You Need to Import",
+      background_color: "#F7F9FC",
+      primary_color: "#0B1F3B",
+      accent_color: "#00B3A4",
+      text_color: "#111827",
+      card_color: "#FFFFFF",
+      font_family: "Plus Jakarta Sans"
+    };
+
+    // Page navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const menu = document.getElementById('mobileMenu');
+      if (menu && !menu.classList.contains('hidden')) menu.classList.add('hidden');
+    }
+
+    // Mobile menu toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // WhatsApp function
+    function openWhatsApp() {
+      window.open(
+        'https://wa.me/639763305094?text=Hi%20YourBizPartner!%20I%27m%20interested%20in%20starting%20my%20business%20with%20your%20sourcing%20support.',
+        '_blank'
+      );
+    }
+
+    // Render function for config changes
+    async function onConfigChange(config) {
+      const heroTitle = document.getElementById('hero-title');
+      const heroSubtitle = document.getElementById('hero-subtitle');
+      const ctaButton = document.getElementById('cta-button');
+      const servicesTitle = document.getElementById('services-title');
+
+      if (heroTitle) heroTitle.innerHTML = config.hero_title || defaultConfig.hero_title;
+      if (heroSubtitle) heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+
+      if (ctaButton) {
+        const buttonSvg = ctaButton.querySelector('svg');
+        if (buttonSvg) {
+          const clonedSvg = buttonSvg.cloneNode(true);
+          ctaButton.innerHTML = '';
+          ctaButton.appendChild(clonedSvg);
+          ctaButton.appendChild(document.createTextNode(' ' + (config.cta_text || defaultConfig.cta_text)));
+        }
+      }
+
+      if (servicesTitle) servicesTitle.textContent = config.services_title || defaultConfig.services_title;
+
+      // ✅ Apply logo
+      const logoUrl = config.logo_url || defaultConfig.logo_url || "./logo.jpeg";
+
+      const customLogo = document.getElementById('custom-logo');
+      const defaultLogoIcon = document.getElementById('default-logo-icon');
+      const footerCustomLogo = document.getElementById('footer-custom-logo');
+      const footerDefaultLogoIcon = document.getElementById('footer-default-logo-icon');
+
+      if (logoUrl && logoUrl.trim() !== '') {
+        if (customLogo) {
+          customLogo.src = logoUrl;
+          customLogo.classList.remove('hidden');
+          if (defaultLogoIcon) defaultLogoIcon.style.display = 'none';
+        }
+        if (footerCustomLogo) {
+          footerCustomLogo.src = logoUrl;
+          footerCustomLogo.classList.remove('hidden');
+          if (footerDefaultLogoIcon) footerDefaultLogoIcon.style.display = 'none';
+        }
+      } else {
+        if (customLogo) customLogo.classList.add('hidden');
+        if (defaultLogoIcon) defaultLogoIcon.style.display = 'block';
+        if (footerCustomLogo) footerCustomLogo.classList.add('hidden');
+        if (footerDefaultLogoIcon) footerDefaultLogoIcon.style.display = 'block';
+      }
+
+      // Apply font family
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      document.body.style.fontFamily = `${fontFamily}, Arial, sans-serif`;
+
+      // Apply colors
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+
+      document.documentElement.style.setProperty('--bg', bgColor);
+      document.documentElement.style.setProperty('--navy', primaryColor);
+      document.documentElement.style.setProperty('--teal', accentColor);
+    }
+
+    // Map to capabilities for SDK
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => {
+              config.card_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ card_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: undefined
+      };
+    }
+
+    // Map to edit panel values
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["logo_url", config.logo_url || defaultConfig.logo_url],
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["cta_text", config.cta_text || defaultConfig.cta_text],
+        ["services_title", config.services_title || defaultConfig.services_title]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+
+    /* ==========================================================
+       ✅ FORM SUBMISSION
+       ========================================================== */
+    (function () {
+      const form = document.getElementById("quoteForm");
+      const iframe = document.getElementById("hidden_iframe");
+      if (!form || !iframe) return;
+
+      const successBox = document.getElementById("formSuccess");
+      const errorBox = document.getElementById("formError");
+
+      const submitBtn = document.getElementById("submitBtn");
+      const submitBtnText = document.getElementById("submitBtnText");
+      const submitSpinner = document.getElementById("submitSpinner");
+
+      let isSubmitting = false;
+      let submittedOnce = false;
+      let clearTimer = null;
+      let failTimer = null;
+
+      function setSubmitting(state) {
+        isSubmitting = state;
+        if (!submitBtn || !submitBtnText || !submitSpinner) return;
+
+        if (state) {
+          submitBtn.disabled = true;
+          submitBtn.classList.add("opacity-80", "cursor-not-allowed");
+          submitBtnText.textContent = "Submitting…";
+          submitSpinner.classList.remove("hidden");
+        } else {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-80", "cursor-not-allowed");
+          submitBtnText.textContent = "Submit Quote Request";
+          submitSpinner.classList.add("hidden");
+        }
+      }
+
+      function showSuccess() {
+        if (errorBox) errorBox.classList.add("hidden");
+        if (successBox) successBox.classList.remove("hidden");
+      }
+
+      function showError() {
+        if (successBox) successBox.classList.add("hidden");
+        if (errorBox) errorBox.classList.remove("hidden");
+      }
+
+      function clearAfter3Seconds() {
+        if (clearTimer) clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => {
+          form.reset();
+          if (successBox) successBox.classList.add("hidden");
+        }, 3000);
+      }
+
+      form.addEventListener("submit", function () {
+        if (isSubmitting) return;
+
+        if (successBox) successBox.classList.add("hidden");
+        if (errorBox) errorBox.classList.add("hidden");
+
+        setSubmitting(true);
+        submittedOnce = true;
+
+        if (failTimer) clearTimeout(failTimer);
+        failTimer = setTimeout(() => {
+          if (isSubmitting) {
+            showError();
+            setSubmitting(false);
+            submittedOnce = false;
+          }
+        }, 15000);
+      });
+
+      iframe.addEventListener("load", function () {
+        if (!submittedOnce) return;
+
+        if (failTimer) clearTimeout(failTimer);
+
+        setSubmitting(false);
+        showSuccess();
+        clearAfter3Seconds();
+
+        submittedOnce = false;
+      });
+    })();
+  </script>
+
+</body>
+</html>
